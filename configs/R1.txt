@@ -1,0 +1,38 @@
+! Router R1 (Cisco 2911) - Router-on-a-Stick + ACL
+enable
+configure terminal
+hostname R1
+no ip domain-lookup
+
+interface gig0/0
+ description Trunk to SW-CORE Fa0/4
+ no shutdown
+exit
+
+interface gig0/0.10
+ description VLAN10 administration gateway
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+exit
+
+interface gig0/0.20
+ description VLAN20 sales gateway
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+ ip access-group BLOCK-SALES-TO-IT in
+exit
+
+interface gig0/0.30
+ description VLAN30 IT gateway
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+exit
+
+! ACL: block Sales (VLAN20) from reaching IT (VLAN30)
+ip access-list extended BLOCK-SALES-TO-IT
+ deny ip 192.168.20.0 0.0.0.255 192.168.30.0 0.0.0.255
+ permit ip any any
+exit
+
+end
+write memory

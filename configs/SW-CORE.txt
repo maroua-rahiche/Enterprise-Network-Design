@@ -1,0 +1,28 @@
+! Core switch (Cisco 2960)
+enable
+configure terminal
+hostname SW-CORE
+no ip domain-lookup
+
+vlan 10
+ name administration
+vlan 20
+ name sales
+vlan 30
+ name IT
+exit
+
+! Fa0/1 -> SW-VLAN10, Fa0/2 -> SW-VLAN20, Fa0/3 -> SW-VLAN30, Fa0/4 -> Router R1
+interface range fa0/1-4
+ switchport mode trunk
+exit
+
+! Fa0/5 -> Server0
+interface fa0/5
+ description Server0
+ switchport mode access
+ switchport access vlan 10
+exit
+
+end
+write memory
