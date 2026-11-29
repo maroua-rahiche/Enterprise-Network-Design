@@ -14,7 +14,7 @@ Each VLAN has its own access switch and three PCs. Server0 is connected to the c
 
 ## Topology
 
-![Topology](images/topology.png)
+![Topology](topology-secrein)
 
 - Router 2911 (`Gig0/0`) connects to the core switch 2960 (`Fa0/4`) over a trunk.
 - Core switch `Fa0/1`, `Fa0/2` and `Fa0/3` connect to the VLAN10, VLAN20 and VLAN30 switches (trunks).
